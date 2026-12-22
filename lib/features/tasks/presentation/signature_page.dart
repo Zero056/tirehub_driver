@@ -27,10 +27,20 @@ class _SignaturePageState extends State<SignaturePage> {
       appBar: AppBar(title: Text(t.signature), actions: [
         TextButton(onPressed: _controller.clear, child: Text(t.clear)),
       ]),
-      body: Signature(controller: _controller, backgroundColor: Colors.white),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(12),
+      body: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Text(t.signHere, style: context.text.bodyLarge),
+          const SizedBox(height: 12),
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: Signature(controller: _controller, backgroundColor: Colors.white),
+            ),
+          ),
+        ]),
+      ),
+      bottomNavigationBar: BottomBar(
           child: FilledButton(
             onPressed: () async {
               if (_controller.isEmpty) return;
@@ -39,7 +49,6 @@ class _SignaturePageState extends State<SignaturePage> {
             },
             child: Text(t.saveSignature),
           ),
-        ),
       ),
     );
   }

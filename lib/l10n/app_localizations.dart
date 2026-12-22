@@ -508,6 +508,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Call dispatch'**
   String get callDispatch;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get tasks;
+
+  /// No description provided for @account.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account;
+
+  /// No description provided for @loginHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your deliveries and jobs for today'**
+  String get loginHint;
+
+  /// No description provided for @noTasksHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New tasks appear here. Pull down to refresh.'**
+  String get noTasksHint;
+
+  /// No description provided for @noHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No finished tasks yet'**
+  String get noHistory;
+
+  /// No description provided for @stepAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get stepAccepted;
+
+  /// No description provided for @stepOnTheWay.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way'**
+  String get stepOnTheWay;
+
+  /// No description provided for @stepArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived'**
+  String get stepArrived;
+
+  /// No description provided for @stepDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get stepDelivered;
+
+  /// No description provided for @stepWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Working'**
+  String get stepWorking;
+
+  /// No description provided for @stepStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get stepStarted;
+
+  /// No description provided for @stepCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected'**
+  String get stepCollected;
+
+  /// No description provided for @stepDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get stepDone;
+
+  /// No description provided for @startTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Start trip'**
+  String get startTrip;
+
+  /// No description provided for @startJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Start job'**
+  String get startJob;
+
+  /// No description provided for @completeDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete delivery'**
+  String get completeDelivery;
+
+  /// No description provided for @callShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get callShort;
+
+  /// No description provided for @chatShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get chatShort;
+
+  /// No description provided for @beforeYouFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you finish'**
+  String get beforeYouFinish;
+
+  /// No description provided for @tapToAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to add'**
+  String get tapToAdd;
+
+  /// No description provided for @added.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get added;
+
+  /// No description provided for @missingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to add'**
+  String get missingTitle;
+
+  /// No description provided for @missingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add these first. If you already added them earlier, you can continue.'**
+  String get missingBody;
+
+  /// No description provided for @goBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get goBack;
+
+  /// No description provided for @continueAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueAnyway;
+
+  /// No description provided for @cashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect cash'**
+  String get cashTitle;
+
+  /// No description provided for @cashQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you collect {amount} in cash?'**
+  String cashQuestion(String amount);
+
+  /// No description provided for @notYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get notYet;
+
+  /// No description provided for @yesCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, collected'**
+  String get yesCollected;
+
+  /// No description provided for @jobRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Job record'**
+  String get jobRecord;
+
+  /// No description provided for @jobDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Job details'**
+  String get jobDetails;
+
+  /// No description provided for @signHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the customer to sign in the white area'**
+  String get signHere;
+
+  /// No description provided for @chooseReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a reason or write one'**
+  String get chooseReason;
+
+  /// No description provided for @serverAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Server address'**
+  String get serverAddress;
+
+  /// No description provided for @serverHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the address your TireHub administrator gave you.'**
+  String get serverHelp;
+
+  /// No description provided for @serverConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get serverConnect;
+
+  /// No description provided for @serverInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a site address that starts with https, for example https://erp.example.com'**
+  String get serverInvalid;
+
+  /// No description provided for @serverNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No TireHub site answered at this address. Check the spelling and your internet connection.'**
+  String get serverNotFound;
+
+  /// No description provided for @serverReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the original address'**
+  String get serverReset;
 }
 
 class _AppLocalizationsDelegate

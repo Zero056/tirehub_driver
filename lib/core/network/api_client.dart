@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -26,11 +28,31 @@ class ApiClient {
   final TokenStorage _tokens;
   final void Function() _onUnauthenticated;
 
-  Future<T> get<T>(String method, {Map<String, dynamic>? query}) =>
-      _send<T>(() => _dio.get(method, queryParameters: _clean(query)));
+  String get baseUrl => _dio.options.baseUrl;
 
-  Future<T> post<T>(String method, {Map<String, dynamic>? body}) =>
-      _send<T>(() => _dio.post(method, data: _clean(body)));
+  Future<T> get<T>(String method, {Map<String, dynamic>? query}) =>
+      _retrying(() => _send<T>(() => _dio.get(method, queryParameters: _clean(query))));
+
+  /// Set [readOnly] only for calls that change nothing on the server (e.g. a price quote).
+  Future<T> post<T>(String method, {Map<String, dynamic>? body, bool readOnly = false}) {
+    Future<T> call() => _send<T>(() => _dio.post(method, data: _clean(body)));
+    return readOnly ? _retrying(call) : call();
+  }
+
+  /// Requests sent together can collide on the server's token record; the database then rejects one
+  /// with QueryDeadlockError. Reading again is safe and succeeds. Changes are never repeated here.
+  Future<T> _retrying<T>(Future<T> Function() call) async {
+    for (var attempt = 1;; attempt++) {
+      try {
+        return await call();
+      } on ApiException catch (e) {
+        if (e.code != 'QueryDeadlockError' || attempt == 4) rethrow;
+        await Future<void>.delayed(Duration(milliseconds: 80 * attempt + _random.nextInt(120)));
+      }
+    }
+  }
+
+  static final _random = Random();
 
   Map<String, dynamic>? _clean(Map<String, dynamic>? m) =>
       m == null ? null : (Map.of(m)..removeWhere((_, v) => v == null));

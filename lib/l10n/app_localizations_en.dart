@@ -220,4 +220,133 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get callDispatch => 'Call dispatch';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get tasks => 'Tasks';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get loginHint => 'Your deliveries and jobs for today';
+
+  @override
+  String get noTasksHint => 'New tasks appear here. Pull down to refresh.';
+
+  @override
+  String get noHistory => 'No finished tasks yet';
+
+  @override
+  String get stepAccepted => 'Accepted';
+
+  @override
+  String get stepOnTheWay => 'On the way';
+
+  @override
+  String get stepArrived => 'Arrived';
+
+  @override
+  String get stepDelivered => 'Delivered';
+
+  @override
+  String get stepWorking => 'Working';
+
+  @override
+  String get stepStarted => 'Started';
+
+  @override
+  String get stepCollected => 'Collected';
+
+  @override
+  String get stepDone => 'Done';
+
+  @override
+  String get startTrip => 'Start trip';
+
+  @override
+  String get startJob => 'Start job';
+
+  @override
+  String get completeDelivery => 'Complete delivery';
+
+  @override
+  String get callShort => 'Call';
+
+  @override
+  String get chatShort => 'Chat';
+
+  @override
+  String get beforeYouFinish => 'Before you finish';
+
+  @override
+  String get tapToAdd => 'Tap to add';
+
+  @override
+  String get added => 'Added';
+
+  @override
+  String get missingTitle => 'Still to add';
+
+  @override
+  String get missingBody =>
+      'Add these first. If you already added them earlier, you can continue.';
+
+  @override
+  String get goBack => 'Go back';
+
+  @override
+  String get continueAnyway => 'Continue';
+
+  @override
+  String get cashTitle => 'Collect cash';
+
+  @override
+  String cashQuestion(String amount) {
+    return 'Did you collect $amount in cash?';
+  }
+
+  @override
+  String get notYet => 'Not yet';
+
+  @override
+  String get yesCollected => 'Yes, collected';
+
+  @override
+  String get jobRecord => 'Job record';
+
+  @override
+  String get jobDetails => 'Job details';
+
+  @override
+  String get signHere => 'Ask the customer to sign in the white area';
+
+  @override
+  String get chooseReason => 'Choose a reason or write one';
+
+  @override
+  String get serverAddress => 'Server address';
+
+  @override
+  String get serverHelp =>
+      'Enter the address your TireHub administrator gave you.';
+
+  @override
+  String get serverConnect => 'Connect';
+
+  @override
+  String get serverInvalid =>
+      'Enter a site address that starts with https, for example https://erp.example.com';
+
+  @override
+  String get serverNotFound =>
+      'No TireHub site answered at this address. Check the spelling and your internet connection.';
+
+  @override
+  String get serverReset => 'Use the original address';
 }

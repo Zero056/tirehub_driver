@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
 import '../data/chat_repository.dart';
 
@@ -106,16 +107,22 @@ class _ChatPageState extends ConsumerState<ChatPage> {
                           child: Container(
                             constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * .78),
                             margin: const EdgeInsets.symmetric(vertical: 4),
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                             decoration: BoxDecoration(
-                              color: m.mine ? scheme.primaryContainer : scheme.surfaceContainerHighest,
-                              borderRadius: BorderRadius.circular(14),
+                              color: m.mine ? scheme.primaryContainer : scheme.surface,
+                              // The square corner points at whoever wrote the message.
+                              borderRadius: BorderRadiusDirectional.only(
+                                topStart: const Radius.circular(16),
+                                topEnd: const Radius.circular(16),
+                                bottomStart: Radius.circular(m.mine ? 16 : 4),
+                                bottomEnd: Radius.circular(m.mine ? 4 : 16),
+                              ),
                             ),
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                               if (!m.mine)
                                 Text(m.role == 'Support' ? t.supportTeam : m.sender,
                                     style: Theme.of(context).textTheme.labelSmall?.copyWith(color: scheme.primary)),
-                              Text(m.body),
+                              Text(m.body, style: Theme.of(context).textTheme.bodyLarge),
                               Text(
                                 time.format(DateTime.tryParse(m.created) ?? DateTime.now()),
                                 style: Theme.of(context).textTheme.labelSmall,
@@ -126,26 +133,35 @@ class _ChatPageState extends ConsumerState<ChatPage> {
                       },
                     ),
         ),
-        SafeArea(
-          top: false,
+        BottomBar(
           child: _canWrite
-              ? Padding(
-                  padding: const EdgeInsets.all(8),
-                  child: Row(children: [
-                    Expanded(
-                      child: TextField(
-                        controller: _input,
-                        minLines: 1,
-                        maxLines: 4,
-                        maxLength: 2000,
-                        decoration: InputDecoration(hintText: t.typeMessage, counterText: ''),
-                        onSubmitted: (_) => _send(),
-                      ),
+              ? Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _input,
+                      minLines: 1,
+                      maxLines: 4,
+                      maxLength: 2000,
+                      textInputAction: TextInputAction.send,
+                      decoration: InputDecoration(hintText: t.typeMessage, counterText: ''),
+                      onSubmitted: (_) => _send(),
                     ),
-                    IconButton.filled(onPressed: _sending ? null : _send, icon: const Icon(Icons.send)),
-                  ]),
-                )
-              : Padding(padding: const EdgeInsets.all(12), child: Text(t.chatClosed, textAlign: TextAlign.center)),
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton.filled(
+                    style: IconButton.styleFrom(
+                      backgroundColor: Road.lane,
+                      foregroundColor: Road.ink,
+                      fixedSize: const Size.square(52),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    ),
+                    onPressed: _sending ? null : _send,
+                    icon: const Icon(Icons.send_rounded),
+                  ),
+                ])
+              : _loading
+                  ? const SizedBox(height: 52)
+                  : Text(t.chatClosed, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
         ),
       ]),
     );

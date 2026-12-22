@@ -219,4 +219,131 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get callDispatch => 'اتصل بالإدارة';
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get hidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get tasks => 'المهام';
+
+  @override
+  String get account => 'الحساب';
+
+  @override
+  String get loginHint => 'توصيلاتك ومهامك اليوم';
+
+  @override
+  String get noTasksHint => 'تظهر المهام الجديدة هنا. اسحب للأسفل للتحديث.';
+
+  @override
+  String get noHistory => 'لا توجد مهام منتهية';
+
+  @override
+  String get stepAccepted => 'مقبول';
+
+  @override
+  String get stepOnTheWay => 'في الطريق';
+
+  @override
+  String get stepArrived => 'وصلت';
+
+  @override
+  String get stepDelivered => 'تم التوصيل';
+
+  @override
+  String get stepWorking => 'جارٍ العمل';
+
+  @override
+  String get stepStarted => 'بدأت';
+
+  @override
+  String get stepCollected => 'تم الاستلام';
+
+  @override
+  String get stepDone => 'انتهت';
+
+  @override
+  String get startTrip => 'ابدأ الرحلة';
+
+  @override
+  String get startJob => 'ابدأ العمل';
+
+  @override
+  String get completeDelivery => 'إتمام التوصيل';
+
+  @override
+  String get callShort => 'اتصال';
+
+  @override
+  String get chatShort => 'محادثة';
+
+  @override
+  String get beforeYouFinish => 'قبل الإنهاء';
+
+  @override
+  String get tapToAdd => 'اضغط للإضافة';
+
+  @override
+  String get added => 'تمت الإضافة';
+
+  @override
+  String get missingTitle => 'لم تتم إضافته بعد';
+
+  @override
+  String get missingBody => 'أضفها أولًا. إذا أضفتها من قبل يمكنك المتابعة.';
+
+  @override
+  String get goBack => 'رجوع';
+
+  @override
+  String get continueAnyway => 'متابعة';
+
+  @override
+  String get cashTitle => 'تحصيل نقدي';
+
+  @override
+  String cashQuestion(String amount) {
+    return 'هل حصّلت $amount نقدًا؟';
+  }
+
+  @override
+  String get notYet => 'ليس بعد';
+
+  @override
+  String get yesCollected => 'نعم، تم التحصيل';
+
+  @override
+  String get jobRecord => 'سجل العمل';
+
+  @override
+  String get jobDetails => 'تفاصيل العمل';
+
+  @override
+  String get signHere => 'اطلب من العميل التوقيع في المساحة البيضاء';
+
+  @override
+  String get chooseReason => 'اختر سببًا أو اكتبه';
+
+  @override
+  String get serverAddress => 'عنوان الخادم';
+
+  @override
+  String get serverHelp => 'أدخل العنوان الذي أعطاك إياه مسؤول TireHub.';
+
+  @override
+  String get serverConnect => 'اتصال';
+
+  @override
+  String get serverInvalid =>
+      'أدخل عنوان موقع يبدأ بـ https، مثل https://erp.example.com';
+
+  @override
+  String get serverNotFound =>
+      'لم يرد أي موقع TireHub على هذا العنوان. تحقق من كتابته ومن اتصالك بالإنترنت.';
+
+  @override
+  String get serverReset => 'استخدام العنوان الأصلي';
 }

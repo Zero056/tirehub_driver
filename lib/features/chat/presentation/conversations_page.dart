@@ -23,10 +23,10 @@ class ConversationsPage extends ConsumerWidget {
           value: list,
           onRetry: () => ref.invalidate(conversationsProvider),
           builder: (rows) => rows.isEmpty
-              ? ListView(children: [const SizedBox(height: 120), EmptyView(message: t.noMessages)])
-              : ListView(children: [
+              ? ListView(children: [const SizedBox(height: 60), EmptyView(message: t.noMessages, icon: Icons.chat_bubble_outline)])
+              : ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [
                   for (final c in rows)
-                    ListTile(
+                    Card(margin: const EdgeInsets.only(bottom: 8), child: ListTile(
                       leading: Badge(
                         isLabelVisible: (c['unread'] ?? 0) > 0,
                         label: Text('${c['unread']}'),
@@ -39,7 +39,7 @@ class ConversationsPage extends ConsumerWidget {
                         await context.push('/chat/${c['name']}');
                         ref.invalidate(conversationsProvider);
                       },
-                    ),
+                    )),
                 ]),
         ),
       ),

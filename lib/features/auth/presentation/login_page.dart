@@ -2,7 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/auth/session.dart';
+import '../../../core/widgets/auth_header.dart';
 import '../../../core/widgets/common.dart';
+import '../../../core/widgets/server_sheet.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -17,6 +19,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   bool _busy = false;
 
   Future<void> _submit() async {
+    if (_busy) return;
     setState(() => _busy = true);
     await guard(context, () => ref.read(sessionProvider.notifier).login(_id.text.trim(), _pw.text));
     if (mounted) setState(() => _busy = false);
@@ -26,23 +29,33 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   Widget build(BuildContext context) {
     final t = context.t;
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+      body: ListView(padding: EdgeInsets.zero, children: [
+        AuthHeader(title: t.appTitle, subtitle: t.loginHint),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 28, 20, 24),
+          child: AutofillGroup(
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Icon(Icons.local_shipping, size: 64, color: Theme.of(context).colorScheme.primary),
-              Text(t.appTitle, textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall),
-              const SizedBox(height: 32),
-              TextField(controller: _id, decoration: InputDecoration(labelText: t.identifier)),
-              const SizedBox(height: 12),
-              TextField(controller: _pw, obscureText: true, decoration: InputDecoration(labelText: t.password), onSubmitted: (_) => _submit()),
+              TextField(
+                controller: _id,
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.next,
+                autofillHints: const [AutofillHints.username],
+                decoration: InputDecoration(labelText: t.identifier, prefixIcon: const Icon(Icons.person_outline)),
+              ),
+              const SizedBox(height: 14),
+              PasswordField(
+                controller: _pw,
+                label: t.password,
+                autofillHints: const [AutofillHints.password],
+                onSubmitted: _submit,
+              ),
               const SizedBox(height: 24),
-              FilledButton(onPressed: _busy ? null : _submit, child: Text(t.login)),
+              BusyButton(busy: _busy, onPressed: _submit, label: t.login),
+              const ServerLink(),
             ]),
           ),
         ),
-      ),
+      ]),
     );
   }
 }
