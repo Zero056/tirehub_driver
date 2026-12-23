@@ -398,3 +398,20 @@ class _RoadPainter extends CustomPainter {
   @override
   bool shouldRepaint(_RoadPainter old) => old.progress != progress || old.rtl != rtl;
 }
+
+/// The ZeroZoom maker's mark: a navy pill, shown at the end of the sign-in and account screens.
+class ZeroZoomMark extends StatelessWidget {
+  const ZeroZoomMark({super.key});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: 28, bottom: 8),
+        child: Center(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            decoration: BoxDecoration(color: const Color(0xFF101F3C), borderRadius: BorderRadius.circular(99)),
+            child: Image.asset('assets/images/zerozoom.png', width: 92, semanticLabel: 'ZeroZoom'),
+          ),
+        ),
+      );
+}

@@ -75,6 +75,7 @@ class AccountPage extends ConsumerWidget {
             ref.read(sessionProvider.notifier).logout();
           },
         ),
+        const ZeroZoomMark(),
       ]),
     );
   }

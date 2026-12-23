@@ -52,6 +52,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               const SizedBox(height: 24),
               BusyButton(busy: _busy, onPressed: _submit, label: t.login),
               const ServerLink(),
+              const ZeroZoomMark(),
             ]),
           ),
         ),
